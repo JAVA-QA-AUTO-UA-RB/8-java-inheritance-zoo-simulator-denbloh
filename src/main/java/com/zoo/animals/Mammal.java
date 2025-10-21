@@ -1,21 +1,19 @@
 package com.zoo.animals;
 
-public class Mammal extends Animal {
+
+public abstract class Mammal extends Animal {
+
     protected String furColor;
 
-    public Mammal (String name, int age, double weight, int energyLevel, String furColor) {
-        super (name, age, weight, energyLevel);
+    public Mammal(String name, int energyLevel, String furColor) {
+        super(name, energyLevel);
         this.furColor = furColor;
     }
 
-    @Override
-    public void makeSound() {
-        setHappinessLevel(getHappinessLevel() + 15);
-        System.out.println(name + " makes a mammal sound! (Happiness: " + getHappinessLevel() + ")");
+    public String getFurColor() {
+        return furColor;
     }
 
-    public void groom() {
-        setHappinessLevel(getHappinessLevel() + 10);
-        System.out.println(name + " is grooming its " + furColor + " fur. Frrr, Frrr! (Happiness: " + getHappinessLevel() + ")");
-    }
+
+    public abstract void move();
 }

@@ -1,33 +1,36 @@
-package com.zoo.zookeper;
+package com.zoo.zookeeper;
 
 import com.zoo.animals.Animal;
+import com.zoo.interfaces.IEatable;
+import com.zoo.interfaces.IPlayable;
+
 
 public class ZooKeeper {
     private String name;
 
-    public ZooKeeper (String name) {
+    public ZooKeeper(String name) {
         this.name = name;
     }
 
-    public void feedAnimal (Animal animal) {
-        System.out.println(name + " is feeding " + animal.getName());
+    public void feedAnimal(IEatable animal) {
+        System.out.println(name + " is feeding an animal...");
         animal.eat();
     }
 
-    public void playWithAnimal (Animal animal) {
-        System.out.println(name + " is playing with " + animal.getName());
-        animal.makeSound();
-//        animal.setHappinessLevel(animal.getHappinessLevel() + 15);
-//        System.out.println(animal.getName() + " enjoyed playing! Happiness: " + animal.getHappinessLevel());
+    public void playWithAnimal(IPlayable animal) {
+        System.out.println(name + " is playing with animal...");
+        animal.play();
     }
 
-    public void checkAnimalEnergyLevel (Animal animal) {
+    public void checkAnimalEnergy(Animal animal) {
         int energy = animal.getEnergyLevel();
-        String status;
-        if (energy <= 30) status = "Low";
-        else if (energy <= 70) status = "Medium";
-        else status = "High";
+        String status = (energy <= 30) ? "Low" : (energy <= 70) ? "Medium" : "High";
+        System.out.println(animal.getName() + " - Energy level: " + energy + " (" + status + ")");
+    }
 
-        System.out.println(animal.getName() + "'s energy level: " + energy + " (" + status + ")");
+    public void checkAnimalHappiness(Animal animal) {
+        int happiness = animal.getHappinessLevel();
+        String mood = (happiness <= 30) ? "Sad" : (happiness <= 70) ? "Content" : "Happy";
+        System.out.println(animal.getName() + " - Happiness level: " + happiness + " (" + mood + ")");
     }
 }
