@@ -1,57 +1,52 @@
 package com.zoo;
 
-import com.zoo.animals.Mammal;
+import com.zoo.animals.Animal;
+import com.zoo.interfaces.IPlayable;
 import com.zoo.species.*;
-import com.zoo.zookeper.*;
+import com.zoo.zookeeper.ZooKeeper;
+
 
 public class ZooSimulator {
-
     public static void main(String[] args) {
 
-        // Створіть кілька об'єктів різних тварин (лев, орел, пінгвін, слон), задавши їх унікальні параметри.
-        Lion lion = new Lion("Simba", 5, 190, 60, "Golden");
-        Elephant elephant = new Elephant("Slonuk", 10, 1200, 80, "Gray");
-        Eagle eagle = new Eagle("Muwolov", 4, 6.5, 70, 2.1);
-        Penguin penguin = new Penguin("Dzyobokrul", 3, 15, 50, 0.6);
 
-        // Створіть об'єкт ZooKeeper і прив'яжіть його до зоопарку.
-        ZooKeeper keeper = new ZooKeeper ("Denys");
+        Lion lion = new Lion("Simba", 60, "Golden");
+        Elephant elephant = new Elephant("Slonuk", 70, "Gray");
+        Eagle eagle = new Eagle("Muwolov", 50, 2.3);
+        Penguin penguin = new Penguin("Dzyobokrul", 55, 0.8);
 
-        // Додайте логіку, яка представляє типові події дня в зоопарку:
+
+        ZooKeeper keeper = new ZooKeeper("Denys");
+
         System.out.println ("Let's start the day at the Zoo!");
-        // - Годування тварин: використання методу feedAnimal().
-        System.out.println ("We need to feed all animals");
-        keeper.feedAnimal (lion);
-        keeper.feedAnimal (eagle);
-        keeper.feedAnimal (penguin);
+        System.out.println("We need to feed all animals");
+        keeper.feedAnimal(lion);
+        keeper.feedAnimal(eagle);
+        keeper.feedAnimal(penguin);
+        keeper.feedAnimal(elephant);
 
-        // Симулюйте зміну стану тварин (наприклад, втома після грається, зростання енергії після їжі).
         System.out.println("\nMidday Activities");
-        lion.hunt();
-        elephant.spraySelf();
-        eagle.fly();
-        penguin.fly();
+        lion.move();
+        elephant.move();
+        eagle.uniqueBirdAction();
+        penguin.uniqueBirdAction();
 
-        // - Гра з тваринами: використання методу playWithAnimal().
-        System.out.println("\nEvening Playtime");
-        keeper.playWithAnimal (lion);
-        keeper.playWithAnimal (penguin);
-        keeper.playWithAnimal (elephant);
-        keeper.playWithAnimal (eagle);
+        System.out.println("\nIt's Playtime!");
+        IPlayable[] playables = {lion, elephant, eagle, penguin};
+        for (IPlayable p : playables) {
+            keeper.playWithAnimal(p);
+        }
 
-        // - Перевірка рівня енергії тварин: використання методу checkAnimalEnergyLevel().
-        System.out.println("\nEnergy Check");
-        keeper.checkAnimalEnergyLevel (lion);
-        keeper.checkAnimalEnergyLevel (elephant);
-        keeper.checkAnimalEnergyLevel (eagle);
-        keeper.checkAnimalEnergyLevel (penguin);
+        System.out.println("\nAnimal states check:");
+        Animal[] animals = {lion, elephant, eagle, penguin};
+        for (Animal a : animals) {
+            keeper.checkAnimalEnergy(a);
+            keeper.checkAnimalHappiness(a);
+        }
 
-        // Виведіть фінальні результати та стани тварин наприкінці дня.
-        System.out.println("\nZoo Day Summary");
-        lion.displayInfo();
-        elephant.displayInfo();
-        eagle.displayInfo();
-        penguin.displayInfo();
+        System.out.println("\nZoo Day Summary:");
+        for (Animal a : animals) {
+            a.displayInfo();
+        }
     }
-
 }
